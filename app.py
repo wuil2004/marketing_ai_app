@@ -31,7 +31,7 @@ col1, col2, col3, col4 = st.columns(4)
 col1.metric("Total de Clientes/Pedidos", f"{len(df_raw)}")
 col2.metric("Variables Analizadas", f"{len(df_model_data.columns)}")
 col3.metric("Ventas Totales", f"${df_raw['SALES'].sum():,.2f}" if 'SALES' in df_raw.columns else "N/A")
-col4.metric("Modelo de IA", "K-Means")
+col4.metric("Modelo", "-----")
 st.write("")
 
 # --- PESTAÑAS ---
