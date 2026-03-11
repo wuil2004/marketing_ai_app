@@ -60,11 +60,11 @@ with tab1:
     with col_bar1:
         st.write("**Frecuencia por País (COUNTRY)**")
         barplot_visualization_st('COUNTRY')
-        st.caption("Muestra qué países generan más volumen de pedidos.")
+        st.caption("Países generan más volumen de pedidos.")
     with col_bar2:
         st.write("**Frecuencia por Estado (STATUS)**")
         barplot_visualization_st('STATUS')
-        st.caption("Útil para identificar pedidos retenidos o cancelados.")
+        st.caption("Pedidos retenidos o cancelados.")
 
     st.markdown("---")
     st.subheader("2. Distribuciones y Correlaciones (Inicial)")
@@ -76,7 +76,7 @@ with tab1:
             ventas = df_raw['SALES'].dropna().tolist()
             fig_hist = ff.create_distplot([ventas], ['Ventas'], bin_size=200, colors=['#4C78A8'])
             st.plotly_chart(fig_hist, use_container_width=True)
-            st.info("💡 **Interpretación:** La mayoría de las ventas se concentran en rangos bajos; los picos aislados a la derecha son pedidos de alto valor.")
+            #st.info("💡 **Interpretación:** La mayoría de las ventas se concentran en rangos bajos; los picos aislados a la derecha son pedidos de alto valor.")
 
     with col_corr:
         st.write("**Matriz de Correlación (Datos Crudos)**")
@@ -85,7 +85,7 @@ with tab1:
         fig, ax = plt.subplots(figsize=(6, 4))
         sns.heatmap(corr_matrix, annot=True, cbar=False, ax=ax, cmap="viridis", fmt=".2f", annot_kws={"size": 8})
         st.pyplot(fig)
-        st.info("💡 **Interpretación:** Los cuadros más claros indican variables que crecen juntas (ej. cantidad pedida vs. precio total).")
+        #st.info("💡 **Interpretación:** Los cuadros más claros indican variables que crecen juntas (ej. cantidad pedida vs. precio total).")
 
     st.markdown("---")
     st.subheader("3. Matriz de Dispersión (Scatter Matrix)")
@@ -96,17 +96,17 @@ with tab1:
             fig_scatter = px.scatter_matrix(df_raw, dimensions=cols_scatter, color=color_col)
             fig_scatter.update_layout(width=1000, height=800)
             st.plotly_chart(fig_scatter, use_container_width=True)
-            st.write("Esta matriz compara todas las variables numéricas entre sí para detectar grupos naturales de datos.")
+            st.write("Comparacion de todas las variables numéricas entre sí para detectar grupos naturales de datos.")
 
     st.markdown("---")
-    st.subheader("4. Tendencia de Ventas (Línea de tiempo)")
+    st.subheader("4. Tendencia de Ventas")
     if 'ORDERDATE' in df_raw.columns and 'SALES' in df_raw.columns:
         df_time = df_raw.copy()
         df_time['ORDERDATE'] = pd.to_datetime(df_time['ORDERDATE'])
         sales_df_group = df_time.groupby(by="ORDERDATE")['SALES'].sum().reset_index()
         fig_line = px.line(sales_df_group, x='ORDERDATE', y='SALES', title='Tendencia Histórica de Ventas')
         st.plotly_chart(fig_line, use_container_width=True)
-        st.write("Permite visualizar la estacionalidad y picos de venta a través del tiempo.")
+        st.write("Visualizacion de la estacionalidad y picos de venta a través del tiempo.")
 
 # ==========================================
 # PESTAÑA 2: EL MODELO K-MEANS
@@ -126,7 +126,7 @@ with tab2:
         scaler = StandardScaler()
         scaled_data = scaler.fit_transform(df_model)
         
-        st.subheader("1. Método del Codo (Encontrar la 'K' ideal)")
+        st.subheader("1. Método del Codo ")
         with st.expander("Ver Gráfica del Codo"):
             scores = []
             range_values = range(1, 11)
@@ -171,8 +171,8 @@ with tab2:
 # PESTAÑA 3: PERFIL DE CLÚSTERES
 # ==========================================
 with tab3:
-    st.header("Análisis de Resultados (Perfilamiento)")
-    st.write("Aquí traducimos los colores de la IA a perfiles de clientes reales.")
+    st.header("Análisis de Resultados")
+    st.write("Aquí traducimos los colores a perfiles de clientes reales.")
     
     if not df_model.empty:
         df_perfil = df_model.copy()
@@ -194,16 +194,16 @@ with tab3:
         st.pyplot(fig_corr2)
         st.write("Muestra cómo el número de clúster asignado se relaciona con el comportamiento de compra.")
 
-        st.markdown("---")
-        st.subheader("3. Insights de Negocio Automáticos")
-        if 'SALES' in df_centros.columns:
-            c_max = df_centros['SALES'].idxmax()
-            c_min = df_centros['SALES'].idxmin()
-            st.success(f"🏆 **Clientes VIP ({c_max}):** Son el grupo con mayor gasto promedio. Recomendación: Campañas de lealtad premium.")
-            st.error(f"⚠️ **Clientes de Bajo Valor ({c_min}):** Son el grupo con menor gasto. Recomendación: Cupones de reactivación.")
+#        st.markdown("---")
+#       st.subheader("3. Insights de Negocio Automáticos")
+#        if 'SALES' in df_centros.columns:
+#           c_max = df_centros['SALES'].idxmax()
+#           c_min = df_centros['SALES'].idxmin()
+#            st.success(f"🏆 **Clientes VIP ({c_max}):** Son el grupo con mayor gasto promedio. Recomendación: Campañas de lealtad premium.")
+#            st.error(f"⚠️ **Clientes de Bajo Valor ({c_min}):** Son el grupo con menor gasto. Recomendación: Cupones de reactivación.")
 
         st.markdown("---")
-        st.subheader("4. Distribución por Clúster")
+        st.subheader("3. Distribución por Clúster")
         st.write("Estos histogramas permiten ver la 'personalidad' de cada grupo en las variables clave.")
         cols_to_plot = df_model.columns[:6]
         for col in cols_to_plot:
