@@ -13,7 +13,7 @@ import plotly.figure_factory as ff
 # --- 1. CONFIGURACIÓN DE PÁGINA ---
 st.set_page_config(page_title="Marketing AI", layout="wide")
 
-st.title("Inteligencia Artificial (Marketing)")
+st.title("Inteligencia Artificial")
 st.write("Exploración de datos y Segmentación 2D/3D.")
 st.markdown("---")
 
@@ -35,7 +35,7 @@ col4.metric("Modelo de IA", "K-Means")
 st.write("")
 
 # --- PESTAÑAS ---
-tab1, tab2, tab3 = st.tabs(["📈 1. EDA y Visualizaciones", "🤖 2. Modelo (Codo, 2D y 3D)", "💼 3. Perfil de Clústeres"])
+tab1, tab2, tab3 = st.tabs([" 1. EDA y Visualizaciones", "2. Modelo (Codo, 2D y 3D)", "3. Perfil de Clústeres"])
 
 # ==========================================
 # PESTAÑA 1: EXPLORACIÓN DE DATOS
